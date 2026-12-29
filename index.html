@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>sachin-901 · Radiotherapy &amp; Web Tools</title>
+  <meta name="description" content="Browser-based radiotherapy DVH extraction and research tools by sachin-901. 100% local processing with zero data uploaded." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <!-- Hero Header -->
+    <header class="hero">
+      <div class="hero-top">
+        <span class="privacy-badge">
+          <span class="dot"></span>
+          100% Client-Side · Zero Data Uploaded
+        </span>
+        <div class="hero-actions">
+          <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle dark mode" title="Toggle light/dark theme">
+            <span id="themeIcon">🌙</span>
+          </button>
+          <a class="gh-link" href="https://github.com/sachin-901" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="currentColor">
+              <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.65 7.65 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/>
+            </svg>
+            <span>sachin-901</span>
+          </a>
+        </div>
+      </div>
+
+      <h1>Radiotherapy &amp; Research Tools</h1>
+      <p class="hero-sub">
+        A collection of fast, private web apps built to run directly inside your browser. Select any tool below to open it — no installation needed and no files ever leave your computer.
+      </p>
+
+      <div class="stats">
+        <div class="stat">
+          <strong id="toolCount">0</strong>
+          <span>Web Tools</span>
+        </div>
+        <div class="stat">
+          <strong>0 Bytes</strong>
+          <span>Uploaded to Server</span>
+        </div>
+        <div class="stat">
+          <strong>Excel / CSV</strong>
+          <span>Instant Export</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Search & Category Filters -->
+    <section class="toolbar" aria-label="Filter tools">
+      <div class="search-wrap">
+        <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="9" cy="9" r="6"></circle>
+          <path d="M13.5 13.5L18 18"></path>
+        </svg>
+        <input id="searchInput" type="search" placeholder="Search tools, features, or tags..." autocomplete="off" />
+      </div>
+      <div id="filterPills" class="filter-pills"></div>
+    </section>
+
+    <!-- Tool Cards Grid -->
+    <main>
+      <div id="cardsGrid" class="cards-grid"></div>
+      <div id="emptyState" class="empty-state hidden">
+        No tools match your search. <button id="resetFilterBtn" class="link-btn" type="button">Reset filters</button>
+      </div>
+    </main>
+
+    <!-- Quick Comparison -->
+    <section class="card compare-card">
+      <h2>Which DVH tool should I use?</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th>Single-Plan DVH Extractor</th>
+              <th>Sequential Boost DVH Extractor</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Plans per patient</td>
+              <td>1 plan</td>
+              <td>2 plans (Primary + Boost)</td>
+            </tr>
+            <tr>
+              <td>3D physical dose sum (<code>RTDOSE_1 + RTDOSE_2</code>)</td>
+              <td>No</td>
+              <td>Yes (exact match or trilinear resampling)</td>
+            </tr>
+            <tr>
+              <td>Uses embedded DVH / 3D contour DVH</td>
+              <td>Embedded <code>DVHSequence</code></td>
+              <td>Embedded for Targets · <code>dvhcalc</code> for <code>OAR_Sum</code></td>
+            </tr>
+            <tr>
+              <td>Engine &amp; load time</td>
+              <td>Pure JavaScript (instant)</td>
+              <td>Pyodide WebAssembly (~30–40 MB first load, cached)</td>
+            </tr>
+            <tr>
+              <td>Patient identity check</td>
+              <td>Single plan pairing</td>
+              <td>Checks <code>PatientName</code> &amp; <code>PatientID</code> across all files</td>
+            </tr>
+            <tr>
+              <td>Excel output</td>
+              <td><code>OAR</code>, <code>Target</code>, <code>Plan</code>, <code>Batch_Log</code></td>
+              <td><code>OAR_Sum</code>, <code>Plan</code>, <code>Target</code>, <code>Batch_Log</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>
+        Hosted on GitHub Pages · All tools process files locally in your browser.
+        Built by <a href="https://github.com/sachin-901" target="_blank" rel="noopener noreferrer">sachin-901</a>.
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =====================================================================
+      //  EDIT THIS LIST to add, remove, or update your GitHub Pages websites.
+      //  - repo: your exact GitHub repository name (used for both URLs)
+      //  - url:  optional override if a site uses a custom URL
+      // =====================================================================
+      const GITHUB_USERNAME = 'sachin-901';
+
+      const TOOLS = [
+        {
+          title: 'Single-Plan DVH Extractor',
+          repo: 'dvh-extractor', // <-- update if your GitHub repo has a different name
+          category: 'Single Plan',
+          icon: '📊',
+          accent: 'blue',
+          badge: 'Instant · Pure JS',
+          description:
+            'Batch-extract OAR metrics, Target metrics (V95%, V107%, D2%, D98%, Paddick CI, ICRU-83 HI), and TomoTherapy/Radixact RTPLAN parameters from single-plan patient folders into one styled Excel workbook.',
+          tags: ['RTSTRUCT', 'RTDOSE', 'RTPLAN', 'Embedded DVH', 'Excel / CSV'],
+        },
+        {
+          title: 'Sequential Boost DVH Extractor',
+          repo: 'seq-boost-dvh', // <-- update if your GitHub repo has a different name
+          category: 'Sequential Boost',
+          icon: '🧮',
+          accent: 'teal',
+          badge: 'Exact Python · Pyodide',
+          description:
+            'Process 2-plan sequential boost studies (Primary + Boost) directly in your browser using Python/WebAssembly and dicompyler-core. Computes voxel-wise 3D physical dose sums for OARs, routes boost targets to Plan2, and verifies PatientName & PatientID.',
+          tags: ['3D Dose Sum', 'dvhcalc', 'Plan1 + Plan2', 'ID Check', 'Excel / CSV'],
+        },
+      ];
+      // =====================================================================
+
+      const cardsGrid = document.getElementById('cardsGrid');
+      const filterPills = document.getElementById('filterPills');
+      const searchInput = document.getElementById('searchInput');
+      const emptyState = document.getElementById('emptyState');
+      const resetFilterBtn = document.getElementById('resetFilterBtn');
+      const toolCount = document.getElementById('toolCount');
+      const themeToggle = document.getElementById('themeToggle');
+      const themeIcon = document.getElementById('themeIcon');
+
+      toolCount.textContent = String(TOOLS.length);
+
+      let activeCategory = 'All';
+
+      function getLiveUrl(tool) {
+        if (tool.url) return tool.url;
+        return 'https://' + GITHUB_USERNAME + '.github.io/' + tool.repo + '/';
+      }
+
+      function getRepoUrl(tool) {
+        if (tool.repoUrl) return tool.repoUrl;
+        return 'https://github.com/' + GITHUB_USERNAME + '/' + tool.repo;
+      }
+
+      function escapeHtml(s) {
+        return String(s).replace(/[&<>"']/g, function (c) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+      }
+
+      function getCategories() {
+        const set = new Set(['All']);
+        TOOLS.forEach(function (t) {
+          if (t.category) set.add(t.category);
+        });
+        return Array.from(set);
+      }
+
+      function renderFilters() {
+        const categories = getCategories();
+        filterPills.innerHTML = '';
+        if (categories.length <= 2) {
+          // Keep filters compact and still show All + each category
+        }
+        categories.forEach(function (cat) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'filter-pill' + (cat === activeCategory ? ' active' : '');
+          btn.textContent = cat;
+          btn.addEventListener('click', function () {
+            activeCategory = cat;
+            renderFilters();
+            renderCards();
+          });
+          filterPills.appendChild(btn);
+        });
+      }
+
+      function renderCards() {
+        const q = searchInput.value.trim().toLowerCase();
+        const filtered = TOOLS.filter(function (tool) {
+          if (activeCategory !== 'All' && tool.category !== activeCategory) return false;
+          if (!q) return true;
+          const hay = [
+            tool.title,
+            tool.category,
+            tool.badge || '',
+            tool.description,
+            (tool.tags || []).join(' '),
+          ].join(' ').toLowerCase();
+          return hay.indexOf(q) !== -1;
+        });
+
+        if (!filtered.length) {
+          cardsGrid.innerHTML = '';
+          emptyState.classList.remove('hidden');
+          return;
+        }
+        emptyState.classList.add('hidden');
+
+        cardsGrid.innerHTML = filtered.map(function (tool) {
+          const liveUrl = escapeHtml(getLiveUrl(tool));
+          const repoUrl = escapeHtml(getRepoUrl(tool));
+          const accentClass = tool.accent === 'teal' ? 'accent-teal' : (tool.accent === 'purple' ? 'accent-purple' : 'accent-blue');
+          const tagsHtml = (tool.tags || []).map(function (tag) {
+            return '<span class="tag">' + escapeHtml(tag) + '</span>';
+          }).join('');
+
+          return (
+            '<article class="tool-card ' + accentClass + '">' +
+              '<div class="card-top">' +
+                '<div class="tool-icon" aria-hidden="true">' + escapeHtml(tool.icon || '🛠️') + '</div>' +
+                '<div class="card-badges">' +
+                  '<span class="cat-badge">' + escapeHtml(tool.category) + '</span>' +
+                  (tool.badge ? '<span class="meta-badge">' + escapeHtml(tool.badge) + '</span>' : '') +
+                '</div>' +
+              '</div>' +
+              '<h2>' + escapeHtml(tool.title) + '</h2>' +
+              '<p class="tool-desc">' + escapeHtml(tool.description) + '</p>' +
+              '<div class="tags">' + tagsHtml + '</div>' +
+              '<div class="card-actions">' +
+                '<a class="btn btn-primary" href="' + liveUrl + '" target="_blank" rel="noopener noreferrer">' +
+                  'Open Tool <span aria-hidden="true">→</span>' +
+                '</a>' +
+                '<a class="btn btn-ghost" href="' + repoUrl + '" target="_blank" rel="noopener noreferrer">' +
+                  'Source Code' +
+                '</a>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join('');
+      }
+
+      searchInput.addEventListener('input', renderCards);
+      resetFilterBtn.addEventListener('click', function () {
+        activeCategory = 'All';
+        searchInput.value = '';
+        renderFilters();
+        renderCards();
+      });
+
+      // Theme toggle (persisted in localStorage)
+      function applyTheme(theme) {
+        if (theme === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+          themeIcon.textContent = '☀️';
+        } else {
+          document.documentElement.removeAttribute('data-theme');
+          themeIcon.textContent = '🌙';
+        }
+      }
+
+      const savedTheme = (function () {
+        try { return localStorage.getItem('hub_theme'); } catch (_e) { return null; }
+      })();
+      applyTheme(savedTheme || 'light');
+
+      themeToggle.addEventListener('click', function () {
+        const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        applyTheme(next);
+        try { localStorage.setItem('hub_theme', next); } catch (_e) {}
+      });
+
+      renderFilters();
+      renderCards();
+    })();
+  </script>
+</body>
+</html>
